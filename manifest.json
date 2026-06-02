@@ -1,0 +1,52 @@
+{
+  "name": "诗韵阁 - 古典诗词与优美句子",
+  "short_name": "诗韵阁",
+  "description": "古典诗词与优美句子网站，收录唐诗宋词元曲，提供释义、情感分析、每日推荐",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#8B4513",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "zh-CN",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshot.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "诗韵阁网站截图"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "每日推荐",
+      "short_name": "推荐",
+      "description": "查看今日推荐的诗词和名句",
+      "url": "/index.html#daily",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "随机推荐",
+      "short_name": "随机",
+      "description": "随机推荐一首诗词或名句",
+      "url": "/index.html#random",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

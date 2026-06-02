@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#8B4513">
+  <meta name="description" content="诗韵阁 - 古典诗词与优美句子网站，收录唐诗宋词元曲，提供释义、情感分析、每日推荐">
+  <meta name="keywords" content="古诗,诗词,唐诗,宋词,名句,优美句子,诗韵阁">
+
+  <!-- iOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="诗韵阁">
+
+  <!-- PWA 支持 -->
+  <link rel="manifest" href="manifest.json">
+
+  <title>诗韵阁 - 古典诗词与优美句子</title>
+
+  <!-- 预加载字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- 样式 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 头部导航 ===== -->
+  <header class="header" role="banner">
+    <div class="header-content">
+      <a href="#" class="logo" aria-label="诗韵阁首页">
+        <span class="logo-icon" aria-hidden="true">📜</span>
+        <div>
+          <div class="logo-text">诗韵阁</div>
+          <div class="logo-subtitle">古韵今风 · 诗意栖居</div>
+        </div>
+      </a>
+      <nav role="navigation" aria-label="主导航">
+        <button class="nav-btn active" data-tab="poems" aria-current="page">📖 诗词</button>
+        <button class="nav-btn" data-tab="sentences">✨ 名句</button>
+        <button class="nav-btn" data-tab="favorites">💝 收藏</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 主内容区 ===== -->
+  <main class="main-container" role="main">
+
+    <!-- 每日推荐区 -->
+    <section class="daily-section" id="daily-section" aria-label="每日推荐">
+      <div class="daily-header">
+        <h2 class="daily-title">✨ 每日推荐</h2>
+        <div class="daily-header-right">
+          <span class="daily-date" id="daily-date"></span>
+          <button class="daily-toggle-btn" id="daily-toggle-btn" aria-label="展开/收起每日推荐">
+            <span class="toggle-icon">▼</span>
+            <span class="toggle-text">展开</span>
+          </button>
+        </div>
+      </div>
+      <div class="daily-cards-wrapper" id="daily-cards-wrapper">
+        <div class="daily-cards" id="daily-cards"></div>
+      </div>
+    </section>
+
+    <!-- 搜索栏 -->
+    <section class="search-section" aria-label="搜索">
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input type="text" id="search-input" placeholder="搜索诗词、作者、情感、标签..." aria-label="搜索诗词、作者、情感、标签">
+        <button class="search-btn" id="search-btn" aria-label="搜索">搜索</button>
+      </div>
+    </section>
+
+    <!-- 诗词内容区 -->
+    <div id="poems-content" class="content-area active" role="tabpanel" aria-label="诗词列表">
+      <!-- 筛选标签 -->
+      <section class="filter-section" aria-label="筛选条件">
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">📂 分类：</span>
+            <div id="category-filters" role="group" aria-label="分类筛选"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">🏯 朝代：</span>
+            <div id="dynasty-filters" role="group" aria-label="朝代筛选"></div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">💭 情感：</span>
+            <div id="emotion-filters" role="group" aria-label="情感筛选"></div>
+          </div>
+          <button class="random-btn" id="random-btn" aria-label="随机推荐诗词">🎲 随机推荐</button>
+        </div>
+      </section>
+
+      <!-- 诗词列表（瀑布流） -->
+      <div class="masonry-grid" id="poems-grid" role="list" aria-label="诗词列表"></div>
+      <!-- 加载更多指示器 -->
+      <div class="load-more-indicator" id="poems-load-more">
+        <div class="loading-spinner"></div>
+        <span>加载中...</span>
+      </div>
+      <div class="no-more-content" id="poems-no-more" style="display: none;">
+        <span>已显示全部诗词</span>
+      </div>
+    </div>
+
+    <!-- 名句内容区 -->
+    <div id="sentences-content" class="content-area" role="tabpanel" aria-label="名句列表">
+      <section class="filter-section" aria-label="筛选条件">
+        <div class="filter-group">
+          <span class="filter-label">💭 情感：</span>
+          <div id="sentence-emotion-filters" role="group" aria-label="情感筛选"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">💡 提示：</span>
+          <span style="color: var(--text-muted);">输入关键词搜索优美句子，点击卡片查看释义</span>
+        </div>
+      </section>
+      <div class="masonry-grid" id="sentences-grid" role="list" aria-label="名句列表"></div>
+      <!-- 加载更多指示器 -->
+      <div class="load-more-indicator" id="sentences-load-more">
+        <div class="loading-spinner"></div>
+        <span>加载中...</span>
+      </div>
+      <div class="no-more-content" id="sentences-no-more" style="display: none;">
+        <span>已显示全部名句</span>
+      </div>
+    </div>
+
+    <!-- 收藏内容区 -->
+    <div id="favorites-content" class="content-area" role="tabpanel" aria-label="收藏列表">
+      <div class="masonry-grid" id="favorites-grid" role="list" aria-label="收藏列表"></div>
+    </div>
+
+  </main>
+
+  <!-- ===== 详情弹窗 ===== -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="内容详情">
+    <div class="modal-content" id="modal-content-inner">
+      <!-- 动态内容 -->
+    </div>
+  </div>
+
+  <!-- ===== 返回顶部按钮 ===== -->
+  <button class="scroll-top-btn" id="scroll-top-btn" aria-label="返回顶部" title="返回顶部">
+    <span class="scroll-top-icon">↑</span>
+  </button>
+
+  <!-- ===== 底部 ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-quote">「 诗言志，歌咏言 」</div>
+    <div>诗韵阁 · 传承古典文化之美</div>
+    <div style="margin-top: 0.5rem; font-size: 0.8rem;">收录诗词 50 首 · 优美句子 40 句</div>
+  </footer>
+
+  <!-- ===== 脚本 ===== -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- 注册 Service Worker（PWA 支持） -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => {
+            console.log('SW registered:', registration.scope);
+          })
+          .catch(error => {
+            console.log('SW registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
